@@ -14,7 +14,7 @@
 % The Current Maintainer of this work is Nathan G. Phillips.
 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
-\ProvidesPackage{natex-pdflatex}[2026/07/24 v0.2.1 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
+\ProvidesPackage{natex-pdflatex}[2026/12/17 v0.2.2 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
 
 \RequirePackage{amssymb}                % needed for d'Alembertian operator
 \RequirePackage{bm}                     % needed for bold vectors
@@ -29,7 +29,7 @@
 
 % automated bracing
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}                              % absolute value
-\DeclarePairedDelimiter{\norm}{\lVert}{\rVert_{2}}                         % l^2 norm
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}                             % norm
 \DeclarePairedDelimiterXPP{\comm}[2]{}{\lbrack}{\rbrack}{_{-}}{#1, #2}     % commutator
 \DeclarePairedDelimiterXPP{\acomm}[2]{}{\lbrack}{\rbrack}{_{+}}{#1, #2}    % anticommutator
 \DeclarePairedDelimiterX{\pb}[2]{\lbrace}{\rbrace}{#1, #2}                 % Poisson bracket
