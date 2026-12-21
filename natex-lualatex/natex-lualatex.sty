@@ -14,32 +14,47 @@
 % The Current Maintainer of this work is Nathan G. Phillips.
 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
-\ProvidesPackage{natex-lualatex}[2026/12/17 v0.2.2 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
+\ProvidesPackage{natex-lualatex}[2026/12/21 v0.2.3 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
 
 % Required for operators, paired delimiters, and more.
 \RequirePackage{mathtools}
-% Replaces amssymb, amsfonts, mathrsfs, etc. and allows for Unicode input of math.
+% Replaces amssymb, amsfonts, mathrsfs, etc. and allows for Unicode input of math, with LuaTeX
+% specific implementation details that improve compatibility and speed. This specifically loads
+% `lua-unicode-math` with the New Computer Modern font in Book weight.
+\RequirePackage{lum-newcomputermodern}
+% For fonts now that `fontsetup` isn't used.
+\RequirePackage{fontspec}
+
 % Both ISO 80000-2 and IUPAC dictate that all variables, including uppercase Greek letters, should
-% be italicized. This also follows for bold symbols and sans-serif symbols.
-\RequirePackage[math-style=ISO, bold-style=ISO, sans-style=italic]{unicode-math}
+% be italicized. This also follows for bold symbols and sans-serif symbols. These settings should be
+% equivalent to setting `math-style=ISO`, `bold-style=ISO`, and  `sans-style=italic` when using
+% `unicode-math`.
+\UseInstance{lua-unicode-math-style}{ISO80000-2}
 
-% The default option loads the `book` weight fonts automatically.
-\RequirePackage[default]{fontsetup}
+% We don't use `fontsetup` anymore since it automatically loads `unicode-math`, which we don't want
+% since `lua-unicode-math` is now used instead. Because of this change, the fonts for the rest of
+% the document (non-math) need to be loaded explicitly with `fontspec`.
+\setmainfont{NewCM10-Book}
+\setsansfont{NewCMSans10-Book}
+\setmonofont{NewCMMono10-Book}
 
-% As far as I know, unicode-math has no way of creating non-alphanumeric bold symbols like hats,
+% As far as I know, `unicode-math` has no way of creating non-alphanumeric bold symbols like hats,
 % dots, or crosses. The \boldsymbol command from amsmath works fine if a bold math font exists, but
 % apparently it's quite inefficient: https://tex.stackexchange.com/a/734727. Instead, I took
 % inspiration from [this](https://tex.stackexchange.com/a/447042) post and directly access the bold
 % Unicode glyphs for circumflex, \cdot, and \times. This method avoids the use of \boldsymbol
 % entirely but requires a font which supports bold math.
-\DeclareFontFamily{TU}{newcmmathbold}{}
-\DeclareFontShape{TU}{newcmmathbold}{bx}{n}{<->\UnicodeFontName{NewCMMath-Bold}{mode=base;script=math;language=DFLT}}{}
-\DeclareSymbolFont{boldglyphs}{TU}{newcmmathbold}{bx}{n}
+%
+% `lum-newcomputermodern` provides the ncmm font family in Book and Bold weights. See
+% <https://github.com/zauguin/lua-unicode-math/blob/trunk/generate-nfss.lua>.
+\DeclareSymbolFont{boldglyphs}{TU}{ncmm}{b}{n}
+
 % Documentation for the \Umathaccent and \Umathchar commands can be found on page 14 of the XeTeX
 % reference and page 108 of the LuaTeX reference manuals. The fixed keyword selects the unstretched
-% version of the hat, \relax prevents the command from expanding any further.
+% version of the hat, class 0 prevents the current math family from overriding the explicitly
+% selected bold font family, and `\relax` terminates hexadecimal number scanning.
 % \Umathaccent [keyword] ⟨math type⟩ ⟨family⟩ ⟨glyph slot⟩
-\newcommand{\boldhat}{\Umathaccent fixed 7\symboldglyphs"0302\relax}
+\newcommand{\boldhat}{\Umathaccent fixed 0\symboldglyphs"0302\relax}
 
 % automated bracing
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}                              % absolute value
@@ -52,18 +67,17 @@
 
 % vector notation
 
-% The 𝚤, 𝚥, and ℓ characters don't get bolded properly with the \symbf command for some reason,
-% so they get manually handled here.
+% Unicode does not provide separate mathematical bold italic dotless i and j characters. These and
+% \ell are obtained directly from the corresponding slots in NewCMMath-Bold.
 \ExplSyntaxOn
 \newcommand{\vb}[1]{%
-    \str_case:nnF {#1}%
-    {%
-        % \Umathchar ⟨math type⟩ ⟨family⟩ ⟨glyph slot⟩
-        {\imath}{\mathbin{\Umathchar 0\symboldglyphs"1D6A4\relax}}%
-        {\jmath}{\mathbin{\Umathchar 0\symboldglyphs"1D6A5\relax}}%
-        {\ell}{\mathbin{\Umathchar 0\symboldglyphs"2113\relax}}%
-    }%
-    {\symbf{#1}}%
+    \str_case:nnF {#1}
+    {
+        {\imath}{\mathord{\Umathchar 0\symboldglyphs"1D6A4\relax}}
+        {\jmath}{\mathord{\Umathchar 0\symboldglyphs"1D6A5\relax}}
+        {\ell}{\mathord{\Umathchar 0\symboldglyphs"2113\relax}}
+    }
+    {\symbf{#1}}
 }
 \ExplSyntaxOff                                                      % bold vector
 \newcommand{\vu}[1]{\boldhat{\vb{#1}}}                              % unit vector
@@ -71,7 +85,7 @@
 \newcommand{\tens}[1]{\symbfsf{#1}}                                 % tensor
 \newcommand{\vdot}{\mathbin{\Umathchar 0\symboldglyphs"22C5\relax}} % dot product
 \newcommand{\vcrs}{\mathbin{\Umathchar 0\symboldglyphs"00D7\relax}} % cross product
-\newcommand{\del}{\symbf{\nabla}}                                   % del
+\newcommand{\del}{\mbfnabla}                                        % del
 \newcommand{\grad}[1]{\del #1}                                      % gradient
 \newcommand{\divr}[1]{\del \vdot #1}                                % divergence
 \newcommand{\curl}[1]{\del \vcrs #1}                                % curl
