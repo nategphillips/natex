@@ -13,13 +13,15 @@
 %
 % The Current Maintainer of this work is Nathan G. Phillips.
 
-\NeedsTeXFormat{LaTeX2e}[1994/06/01]
-\ProvidesPackage{natex-pdflatex}[2026/12/17 v0.2.2 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
+% Specify version when `\NewDocumentCommand` was released.
+% See <https://www.latex-project.org/news/2020/10/01/issue32-of-latex2e-released>.
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{natex-pdflatex}[2026/12/22 v0.2.4 A collection of commands focused on consistent notation for mathematics, physics, and engineering.]
 
-\RequirePackage{amssymb}                % needed for d'Alembertian operator
-\RequirePackage{bm}                     % needed for bold vectors
-\RequirePackage{mathtools}              % needed for operators, paired delimiters, etc.
-\RequirePackage{upgreek}                % needed for upright lowercase pi
+\RequirePackage{amssymb}   % needed for d'Alembertian operator
+\RequirePackage{bm}        % needed for bold vectors
+\RequirePackage{mathtools} % needed for operators, paired delimiters, etc.
+\RequirePackage{upgreek}   % needed for upright lowercase pi
 
 % Computer Modern doesn't offer bold italic sans-serif fonts by default, so we use the cmssm font
 % family provided by sansmathfonts with Original Math Letters (OML) encoding to define a custom
@@ -34,22 +36,22 @@
 \DeclarePairedDelimiterXPP{\acomm}[2]{}{\lbrack}{\rbrack}{_{+}}{#1, #2}    % anticommutator
 \DeclarePairedDelimiterX{\pb}[2]{\lbrace}{\rbrace}{#1, #2}                 % Poisson bracket
 \DeclarePairedDelimiterXPP{\order}[1]{\mathcal{O}}{\lparen}{\rparen}{}{#1} % order of magnitude
-\newcommand{\eval}[1]{\left.#1\right\rvert}                                % evaluation limits
+\NewDocumentCommand{\eval}{m}{\left.#1\right\rvert}                        % evaluation limits
 
 % vector notation
-\newcommand{\vb}[1]{\bm{#1}}                % bold vector
-\newcommand{\vu}[1]{\bm{\hat{#1}}}          % unit vector
-\newcommand{\matx}[1]{\bm{#1}}              % matrix
-\newcommand{\tens}[1]{\mathsfbfit{#1}}      % tensor
-\newcommand{\vdot}{\bm{\cdot}}              % dot product
-\newcommand{\vcrs}{\bm{\times}}             % cross product
-\newcommand{\grad}[1]{\bm{\nabla} #1}       % gradient
-\newcommand{\divr}[1]{\bm{\nabla} \vdot #1} % divergence
-\newcommand{\curl}[1]{\bm{\nabla} \vcrs #1} % curl
-\newcommand{\slap}[1]{\nabla^{2} #1}        % scalar Laplacian
-\newcommand{\vlap}[1]{\bm{\nabla}^{2} #1}   % vector Laplacian
-\newcommand{\dalem}[1]{\Box #1}             % d'Alembertian
-\newcommand{\del}{\bm{\nabla}}              % del
+\NewDocumentCommand{\vb}{m}{\bm{#1}}                % bold vector
+\NewDocumentCommand{\vu}{m}{\bm{\hat{#1}}}          % unit vector
+\NewDocumentCommand{\matx}{m}{\bm{#1}}              % matrix
+\NewDocumentCommand{\tens}{m}{\mathsfbfit{#1}}      % tensor
+\NewDocumentCommand{\vdot}{}{\bm{\cdot}}            % dot product
+\NewDocumentCommand{\vcrs}{}{\bm{\times}}           % cross product
+\NewDocumentCommand{\grad}{m}{\bm{\nabla} #1}       % gradient
+\NewDocumentCommand{\divr}{m}{\bm{\nabla} \vdot #1} % divergence
+\NewDocumentCommand{\curl}{m}{\bm{\nabla} \vcrs #1} % curl
+\NewDocumentCommand{\slap}{m}{\nabla^{2} #1}        % scalar Laplacian
+\NewDocumentCommand{\vlap}{m}{\bm{\nabla}^{2} #1}   % vector Laplacian
+\NewDocumentCommand{\dalem}{m}{\Box #1}             % d'Alembertian
+\NewDocumentCommand{\del}{}{\bm{\nabla}}            % del
 
 % dirac notation
 \DeclarePairedDelimiter{\bra}{\langle}{\rvert}                                                                   % bra
@@ -61,29 +63,29 @@
 \DeclarePairedDelimiterX{\rmel}[3]{\langle}{\rangle}{#1\delimsize\Vert\mathopen{}#2\delimsize\Vert\mathopen{}#3} % reduced matrix element
 
 % set notation
-\newcommand{\N}{\mathbb{N}}                                                            % set of natural numbers
-\newcommand{\Z}{\mathbb{Z}}                                                            % set of integers
-\newcommand{\Q}{\mathbb{Q}}                                                            % set of rational numbers
-\newcommand{\R}{\mathbb{R}}                                                            % set of real numbers
-\newcommand{\C}{\mathbb{C}}                                                            % set of complex numbers
+\NewDocumentCommand{\N}{}{\mathbb{N}}                                                  % set of natural numbers
+\NewDocumentCommand{\Z}{}{\mathbb{Z}}                                                  % set of integers
+\NewDocumentCommand{\Q}{}{\mathbb{Q}}                                                  % set of rational numbers
+\NewDocumentCommand{\R}{}{\mathbb{R}}                                                  % set of real numbers
+\NewDocumentCommand{\C}{}{\mathbb{C}}                                                  % set of complex numbers
 \DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\def\given{\;\delimsize\vert\;}#1} % set builder notation
 
 % matrices
 % tex-fmt: off
-\newcommand{\pmx}[1]{\begin{pmatrix} #1 \end{pmatrix}} % parenthetical matrix
-\newcommand{\bmx}[1]{\begin{bmatrix} #1 \end{bmatrix}} % bracketed matrix
-\newcommand{\vmx}[1]{\begin{vmatrix} #1 \end{vmatrix}} % vertical matrix
-\newcommand{\cmx}[1]{\begin{Bmatrix} #1 \end{Bmatrix}} % curly matrix
+\NewDocumentCommand{\pmx}{m}{\begin{pmatrix} #1 \end{pmatrix}} % parenthetical matrix
+\NewDocumentCommand{\bmx}{m}{\begin{bmatrix} #1 \end{bmatrix}} % bracketed matrix
+\NewDocumentCommand{\vmx}{m}{\begin{vmatrix} #1 \end{vmatrix}} % vertical matrix
+\NewDocumentCommand{\cmx}{m}{\begin{Bmatrix} #1 \end{Bmatrix}} % curly matrix
 % tex-fmt: on
-\DeclareMathOperator{\tr}{tr}                          % trace
-\DeclareMathOperator{\adj}{adj}                        % adjugate
-\newcommand{\tp}{\mathsf{T}}                           % transpose
-\newcommand{\cc}{*}                                    % complex conjugate
-\newcommand{\hc}{\dag}                                 % Hermitian conjugate
+\DeclareMathOperator{\tr}{tr}          % trace
+\DeclareMathOperator{\adj}{adj}        % adjugate
+\NewDocumentCommand{\tp}{}{\mathsf{T}} % transpose
+\NewDocumentCommand{\cc}{}{*}          % complex conjugate
+\NewDocumentCommand{\hc}{}{\dag}       % Hermitian conjugate
 
 % linear operators
-\newcommand{\sop}[1]{\hat{#1}}      % scalar operator
-\newcommand{\vop}[1]{\bm{\hat{#1}}} % vector operator
+\NewDocumentCommand{\sop}{m}{\hat{#1}}      % scalar operator
+\NewDocumentCommand{\vop}{m}{\bm{\hat{#1}}} % vector operator
 
 % probability
 \DeclareMathOperator{\erf}{erf}   % error function
@@ -103,13 +105,13 @@
 \DeclareMathOperator{\csch}{csch}     % hyperbolic cosecant
 
 % mathematical constants
-\newcommand{\img}{\mathrm{i}} % imaginary unit
-\newcommand{\eul}{\mathrm{e}} % Euler's number
-\newcommand{\pie}{\uppi}      % pi
+\NewDocumentCommand{\img}{}{\mathrm{i}} % imaginary unit
+\NewDocumentCommand{\eul}{}{\mathrm{e}} % Euler's number
+\NewDocumentCommand{\pie}{}{\uppi}      % pi
 
 % other
 \DeclareMathOperator{\real}{Re}         % real part
 \DeclareMathOperator{\imag}{Im}         % imaginary part
-\newcommand{\defas}{\coloneq}           % defined as
+\NewDocumentCommand{\defas}{}{\coloneq} % defined as
 
 \endinput
