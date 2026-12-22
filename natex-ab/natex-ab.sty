@@ -1,0 +1,40 @@
+% natex-ab.sty
+% Copyright 2026 Nathan G. Phillips
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+% http://www.latex-project.org/lppl.txt
+% and version 1.3 or later is part of all distributions of LaTeX
+% version 2005/12/01 or later.
+%
+% This work has the LPPL maintenance status `maintained`.
+%
+% The Current Maintainer of this work is Nathan G. Phillips.
+
+% Specify version when `\NewDocumentCommand` was released.
+% See <https://www.latex-project.org/news/2020/10/01/issue32-of-latex2e-released>.
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{natex-ab}[2026/12/22 v0.0.1 A dead-simple package that provides automatic braces.]
+
+\NewDocumentCommand{\natex@pair}{mmm}{\mathopen{}\mathclose{\left#1#3\right#2}}
+
+\NewDocumentCommand{\natex@round}{r()}{\natex@pair(){#1}}
+\NewDocumentCommand{\natex@square}{r[]}{\natex@pair[]{#1}}
+\NewDocumentCommand{\natex@brace}{r\{\}}{\natex@pair\lbrace\rbrace{#1}}
+\NewDocumentCommand{\natex@angle}{r<>}{\natex@pair\langle\rangle{#1}}
+\NewDocumentCommand{\natex@bars}{r||}{\natex@pair\vert\vert{#1}}
+\NewDocumentCommand{\natex@error}{}{\PackageError{natex-ab}{Expected an opening delimiter after \string\ab}{Follow \string\ab\space with \detokenize{(x), [x], {x}, \{x\}, <x>, or |x|}.}}
+
+% tex-fmt: off
+\NewDocumentCommand{\ab}{}{%
+    \@ifnextchar({\natex@round}{%
+    \@ifnextchar[{\natex@square}{%
+    \@ifnextchar<{\natex@angle}{%
+    \@ifnextchar|{\natex@bars}{%
+    % Handle both `{` and `\{`.
+    \@ifnextchar\bgroup{\natex@pair\lbrace\rbrace}{%
+    \@ifnextchar\{{\natex@brace}{\natex@error}}}}}}}
+\endinput
+% tex-fmt: on

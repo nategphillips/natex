@@ -1,0 +1,69 @@
+% natex-ab.tex
+% Copyright 2026 Nathan G. Phillips
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+% http://www.latex-project.org/lppl.txt
+% and version 1.3 or later is part of all distributions of LaTeX
+% version 2005/12/01 or later.
+%
+% This work has the LPPL maintenance status `maintained`.
+%
+% The Current Maintainer of this work is Nathan G. Phillips.
+
+\documentclass[11pt]{article}
+
+\usepackage[colorlinks]{hyperref}
+\usepackage{natex-ab, xcolor, pagecolor}
+
+% hyperref
+\hypersetup{
+    linkcolor = pink,
+    urlcolor = green,
+}
+
+% increase default row height
+\renewcommand{\arraystretch}{1.5}
+
+% background and foreground colors
+\definecolor{pink}{HTML}{f5c2e7}
+\definecolor{green}{HTML}{a6e3a1}
+\definecolor{text}{HTML}{cdd6f4}
+\definecolor{base}{HTML}{1e1e2e}
+
+% pagecolor
+\pagecolor{base}
+\color{text}
+
+\title{The \texttt{natex-ab} package}
+\author{Nathan G. Phillips}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    A dead-simple package that provides automatic braces.
+    The repository for this package can be found at: \url{https://github.com/amilkyboi/natex}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Commands}
+
+\subsection{Automated bracing}
+
+\begin{tabular}{llll}
+    Command    & Usage                   & Output             & Definition \\
+    \hline
+    \verb|\ab| & \verb|\ab(\frac{1}{2})| & $\ab(\frac{1}{2})$ & parenthesis \\
+               & \verb|\ab[\frac{1}{2}]| & $\ab[\frac{1}{2}]$ & brackets \\
+               & \verb|\ab{\frac{1}{2}}| & $\ab{\frac{1}{2}}$ & braces \\
+               & \verb|\ab<\frac{1}{2}>| & $\ab<\frac{1}{2}>$ & angle brackets \\
+               & \verb!\ab|\frac{1}{2}|! & $\ab|\frac{1}{2}|$ & vertical bars \\
+\end{tabular}
+
+\end{document}
